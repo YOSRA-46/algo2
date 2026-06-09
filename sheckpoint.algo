@@ -1,0 +1,153 @@
+ALGORITHM Sum_Distinct_Elements
+
+VAR
+    A, B : ARRAY OF INTEGER
+    n, m, i, j : INTEGER
+    found : BOOLEAN
+    sum : INTEGER
+
+BEGIN
+    READ n
+    FOR i FROM 0 TO n-1 DO
+        READ A[i]
+    END FOR
+
+    READ m
+    FOR i FROM 0 TO m-1 DO
+        READ B[i]
+    END FOR
+
+    sum ← 0
+
+    // Elements in A but not in B
+    FOR i FROM 0 TO n-1 DO
+        found ← FALSE
+
+        FOR j FROM 0 TO m-1 DO
+            IF A[i] = B[j] THEN
+                found ← TRUE
+            END IF
+        END FOR
+
+        IF found = FALSE THEN
+            sum ← sum + A[i]
+        END IF
+    END FOR
+
+    // Elements in B but not in A
+    FOR i FROM 0 TO m-1 DO
+        found ← FALSE
+
+        FOR j FROM 0 TO n-1 DO
+            IF B[i] = A[j] THEN
+                found ← TRUE
+            END IF
+        END FOR
+
+        IF found = FALSE THEN
+            sum ← sum + B[i]
+        END IF
+    END FOR
+
+    WRITE sum
+
+END
+
+
+// 2
+PROCEDURE dot_product(v1, v2, n, VAR ps)
+
+VAR
+    i : INTEGER
+
+BEGIN
+    ps ← 0
+
+    FOR i FROM 0 TO n-1 DO
+        ps ← ps + (v1[i] * v2[i])
+    END FOR
+
+END
+
+ALGORITHM Orthogonality_Check
+
+VAR
+    v1, v2 : ARRAY OF INTEGER
+    n, pairs, k, i : INTEGER
+    ps : INTEGER
+
+BEGIN
+    READ pairs
+
+    FOR k FROM 1 TO pairs DO
+
+        READ n
+
+        FOR i FROM 0 TO n-1 DO
+            READ v1[i]
+        END FOR
+
+        FOR i FROM 0 TO n-1 DO
+            READ v2[i]
+        END FOR
+
+        CALL dot_product(v1, v2, n, ps)
+
+        IF ps = 0 THEN
+            WRITE "ORTHOGONAL"
+        ELSE
+            WRITE "NOT ORTHOGONAL"
+        END IF
+
+    END FOR
+
+END
+
+FUNCTION dot_product(v1, v2, n) : INTEGER
+
+VAR
+    i, ps : INTEGER
+
+BEGIN
+    ps ← 0
+
+    FOR i FROM 0 TO n-1 DO
+        ps ← ps + (v1[i] * v2[i])
+    END FOR
+
+    RETURN ps
+
+END
+
+ALGORITHM Orthogonality_Check
+
+VAR
+    v1, v2 : ARRAY OF INTEGER
+    n, pairs, k, i, ps : INTEGER
+
+BEGIN
+    READ pairs
+
+    FOR k FROM 1 TO pairs DO
+
+        READ n
+
+        FOR i FROM 0 TO n-1 DO
+            READ v1[i]
+        END FOR
+
+        FOR i FROM 0 TO n-1 DO
+            READ v2[i]
+        END FOR
+
+        ps ← dot_product(v1, v2, n)
+
+        IF ps = 0 THEN
+            WRITE "ORTHOGONAL"
+        ELSE
+            WRITE "NOT ORTHOGONAL"
+        END IF
+
+    END FOR
+
+END
